@@ -1,0 +1,39 @@
+:root { --night:#0f2a4a; --snow:#f7fbff; --red:#c8102e; --pine:#146b3a; --gold:#ffd166; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    min-height:100vh; overflow-x:hidden; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:28px; padding:24px 16px;
+    background:linear-gradient(var(--night), #24507d);
+    color:var(--snow); font-family:Quicksand, sans-serif;
+  }
+  h1 { font-family:'Mountains of Christmas', cursive; font-size:clamp(2rem,7vw,3.6rem); color:var(--gold); max-width:760px; }
+
+  /* moving gift box */
+  .gift {
+    position:relative; width:170px; height:150px; margin-top:40px;
+    border:0; background:var(--red); border-radius:8px; cursor:pointer;
+    animation:float 2.4s ease-in-out infinite;
+  }
+  .gift::before { content:""; position:absolute; left:70px; top:0; width:30px; height:100%; background:var(--gold); }
+  .lid { position:absolute; left:-12px; top:-24px; width:194px; height:36px; background:#e0233f; border-radius:6px; }
+  .lid::before { content:""; position:absolute; left:82px; width:30px; height:100%; background:var(--gold); }
+  .lid::after { content:"🎀"; position:absolute; left:0; right:0; top:-42px; font-size:44px; }
+  .gift:hover, .gift:focus-visible { animation:shake .5s infinite; outline:3px dashed var(--snow); outline-offset:34px; }
+  @keyframes float { 50% { transform:translateY(-22px) rotate(3deg); } }
+  @keyframes shake { 25% { transform:rotate(-6deg); } 75% { transform:rotate(6deg); } }
+
+  /* message card */
+  .card {
+    display:none; width:min(600px,100%); max-height:65vh; overflow-y:auto;
+    background:var(--snow); color:#1d2b25; text-align:left;
+    border:8px double var(--pine); border-radius:16px; padding:26px 22px;
+    font-size:1.08rem; line-height:1.75; animation:pop .6s ease-out;
+  }
+  @keyframes pop { from { transform:scale(.3); opacity:0; } }
+  .open .gift, .open .hint { display:none; }
+  .open .card { display:block; }
+
+  .flake { position:fixed; top:-30px; pointer-events:none; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { .gift { animation:none; } .flake { display:none; } }
